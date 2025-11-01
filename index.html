@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TrendMart Product Explorer</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="antialiased bg-slate-50 text-slate-800">
+
+  <header class="bg-white shadow sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <nav class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <i class="fa-solid fa-store text-indigo-600 text-xl"></i>
+          <span class="font-bold text-lg">TrendMart</span>
+        </div>
+        <ul class="hidden md:flex gap-6 text-sm text-slate-600">
+          <li><a href="#products" class="hover:text-indigo-600">Products</a></li>
+          <li><a href="#demo" class="hover:text-indigo-600">Demo</a></li>
+          <li><a href="#interest" class="hover:text-indigo-600">Form</a></li>
+        </ul>
+        <button id="detect-location" class="px-3 py-2 bg-indigo-600 text-white rounded-md text-sm">
+          <i class="fa-solid fa-location-dot"></i> Location
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-bg flex items-center justify-center text-center text-white h-72"
+    style="background-image:linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),url('https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1600&q=80')">
+    <div>
+      <h1 class="text-4xl font-bold mb-2">Explore What’s Trending!</h1>
+      <p class="text-sm">Discover the hottest products right now.</p>
+    </div>
+  </section>
+
+  <section id="demo" class="max-w-6xl mx-auto p-6">
+    <h2 class="text-2xl font-bold mb-4">Demo Section</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <div>
+        <iframe class="w-full h-64 rounded-lg"
+          src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+          title="Demo Video"
+          allowfullscreen></iframe>
+      </div>
+      <div class="flex flex-col justify-center items-center bg-white p-4 rounded-lg shadow">
+        <p class="mb-2 text-sm">Featured Product Audio Promo</p>
+        <audio controls>
+          <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+          Your browser does not support audio.
+        </audio>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="max-w-6xl mx-auto p-6">
+    <div class="flex flex-col md:flex-row justify-between items-center mb-4">
+      <h2 class="text-2xl font-bold mb-2 md:mb-0">Trending Products</h2>
+      <div class="flex gap-2">
+        <input id="search-input" type="text" placeholder="Search product..." class="border px-3 py-2 rounded-md text-sm">
+        <button id="search-btn" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm">Search</button>
+        <button id="reset-btn" class="border px-3 py-2 rounded-md text-sm">Reset</button>
+      </div>
+    </div>
+    <div id="products-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    <p id="no-results" class="hidden text-center text-red-600 mt-4">No products found.</p>
+  </section>
+
+  <section id="interest" class="max-w-3xl mx-auto p-6">
+    <div class="bg-white p-6 rounded-lg shadow">
+      <h2 class="text-xl font-bold mb-3">Interested? Let us know!</h2>
+      <form id="interest-form" class="space-y-3">
+        <input type="text" name="name" placeholder="Your Name" required class="w-full border p-2 rounded-md text-sm">
+        <input type="email" name="email" placeholder="Your Email" required class="w-full border p-2 rounded-md text-sm">
+        <select name="product" class="w-full border p-2 rounded-md text-sm">
+          <option value="">Select a Product</option>
+        </select>
+        <textarea name="message" rows="3" placeholder="Your Message..." class="w-full border p-2 rounded-md text-sm"></textarea>
+        <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm">Submit</button>
+        <span id="form-feedback" class="hidden text-green-600 text-sm">Thank you! We’ll contact you soon.</span>
+      </form>
+    </div>
+  </section>
+
+  <footer class="bg-white border-t text-center text-sm text-slate-600 py-4">
+    © <span id="year"></span> TrendMart | Built with HTML, Tailwind & JS
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
